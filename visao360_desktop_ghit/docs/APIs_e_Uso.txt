@@ -1,0 +1,135 @@
+==========================================================
+VISAO360 DESKTOP - APIs E DETALHES DE USABILIDADE
+Produced by Ciberlabbrasil | ciberlabbrasil.com.br
+Versao do aplicativo: 1.1.0
+==========================================================
+
+
+1. O QUE E
+----------------------------------------------------------
+Aplicativo de apoio a plataforma VISAO360. Faz duas coisas:
+  - Verifica se um link suspeito e malicioso (via VirusTotal).
+  - Responde duvidas de Seguranca da Informacao (via IA).
+
+Nenhuma chave vem embutida no instalador. Cada pessoa usa
+as proprias chaves, informadas dentro do aplicativo.
+
+
+2. APIs UTILIZADAS
+----------------------------------------------------------
+
+2.1 VirusTotal (verificacao de links)
+  Para que serve ....: consultar a reputacao de um link.
+  Onde obter a chave : https://www.virustotal.com/gui/my-apikey
+  Plano gratuito ....: possui limite de consultas por minuto e
+                       por dia. Ao atingir o limite, o app avisa.
+  Sua chave .........: COLE_AQUI_SUA_CHAVE_VIRUSTOTAL
+
+2.2 Inteligencia Artificial (escolha UMA)
+
+  a) Google Gemini
+     Chave ..........: https://aistudio.google.com/apikey
+     Modelo usado ...: gemini-3.6-flash
+
+  b) OpenAI (ChatGPT)
+     Chave ..........: https://platform.openai.com/api-keys
+     Modelo usado ...: gpt-4o-mini
+
+  c) Anthropic (Claude)
+     Chave ..........: https://console.anthropic.com/settings/keys
+     Modelo usado ...: claude-haiku-4-5-20251001
+
+  Provedor escolhido : ____________________
+  Sua chave .........: COLE_AQUI_SUA_CHAVE_DE_IA
+
+OBSERVACAO DE SEGURANCA: este arquivo traz apenas espacos
+reservados para as chaves. Nao grave chaves reais neste .txt
+se o pacote for compartilhado. Chaves expostas devem ser
+revogadas e substituidas por novas no site do provedor.
+
+
+3. COMO CONFIGURAR AS CHAVES
+----------------------------------------------------------
+  1. Abra o aplicativo.
+  2. Clique em "Configurar APIs" (canto superior direito).
+  3. No campo "API VirusTotal", cole a chave do VirusTotal.
+  4. Em "IA utilizada", escolha Gemini, OpenAI ou Anthropic.
+  5. No campo "API de IA", cole a chave do provedor escolhido.
+  6. Clique em "Salvar".
+
+As chaves ficam salvas no computador do usuario (pasta de dados
+do aplicativo no Windows, normalmente dentro de %APPDATA%) e nao
+precisam ser digitadas novamente.
+
+
+4. COMO USAR
+----------------------------------------------------------
+
+4.1 Verificar link suspeito
+  - Clique em "Insira o link suspeito".
+  - Cole o link e clique em "Verificar" (ou aperte Enter).
+  - Resultado:
+      VERMELHO  = link malicioso. Nao clique. Avise a TI.
+      AMARELO   = link suspeito. Evite e confirme com a TI.
+      VERDE     = nenhum indicio malicioso encontrado.
+  - Se a consulta ao VirusTotal nao for possivel, o app faz uma
+    verificacao simples local (HTTPS, enderecos numericos,
+    encurtadores, excesso de subdominios, palavras de golpe).
+  - Se o link nao tiver relatorio no VirusTotal, o app informa.
+  - Se for colado um e-mail, o app exibe um aviso de cautela.
+    A analise automatica de e-mail nao esta implementada.
+
+4.2 Fazer uma pergunta
+  - Clique em "Faca uma pergunta sobre virus e seguranca".
+  - Digite a duvida em "Sua duvida" e clique em "Perguntar"
+    (ou aperte Enter).
+  - A IA responde em poucas linhas, em linguagem simples.
+  - Assuntos fora de Seguranca da Informacao sao recusados.
+
+4.3 Resposta da IA e historico
+  - "Resposta da IA" mostra a pergunta mais recente.
+  - "Respostas anteriores" exibe a lista completa da sessao.
+  - "Baixar respostas" gera um .txt com todas as perguntas e
+    respostas da sessao (historico_perguntas.txt).
+  - O historico vale apenas para a sessao atual.
+
+4.4 Tema
+  - O botao no topo alterna entre tema claro e escuro.
+
+
+5. INSTALACAO
+----------------------------------------------------------
+  - Arquivo: VISAO360_Desktop_Setup.exe (Windows 64 bits).
+  - O instalador permite escolher a pasta e cria atalhos na area
+    de trabalho e no menu Iniciar.
+  - O instalador ainda nao possui assinatura digital. O Windows
+    pode mostrar o aviso "editor desconhecido". Antes de instalar,
+    confira a integridade pelo arquivo de checksums (SHA-256).
+  - Verificacao no PowerShell:
+      Get-FileHash VISAO360_Desktop_Setup.exe -Algorithm SHA256
+
+
+6. LIMITES E BOAS PRATICAS
+----------------------------------------------------------
+  - A IA nao substitui analise humana. Casos criticos devem ser
+    encaminhados a equipe de TI.
+  - Um link sem indicios no VirusTotal nao e garantia absoluta,
+    principalmente se for muito recente.
+  - Contas gratuitas das APIs tem limite de uso.
+  - Se nao estiver seguro, comunique a TI e pense sempre antes
+    de clicar.
+
+
+7. SOLUCAO DE PROBLEMAS
+----------------------------------------------------------
+  "Nenhuma chave de IA configurada"
+      -> Abra "Configurar APIs", cole a chave e salve.
+  "API Key do VirusTotal invalida"
+      -> Confira se a chave foi colada por inteiro, sem espacos.
+  "Limite do VirusTotal atingido"
+      -> Aguarde alguns minutos ou use outra conta/chave.
+  "Nao foi possivel consultar o assistente"
+      -> Verifique a internet, a chave e se o provedor escolhido
+         no seletor corresponde a chave colada.
+
+==========================================================

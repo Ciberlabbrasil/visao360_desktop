@@ -1,0 +1,26 @@
+# Dependências instaladas (recriadas com "npm install")
+node_modules/
+
+# Artefatos de build (o instalador vai como Release, não no repositório)
+dist/
+*.exe
+*.blockmap
+
+# Logs e arquivos de debug do electron-builder
+builder-debug.yml
+builder-effective-config.yaml
+npm-debug.log*
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Configuração local (nunca commitar chaves de API por engano)
+config.json
+.env
+
+# Material de publicação e chaves (nunca no repositório)
+release/
+*.pem
+*.key
+*.pfx
